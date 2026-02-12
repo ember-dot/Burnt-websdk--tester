@@ -1,16 +1,17 @@
 # Burnt Verifier SDK Tester
 
-A premium web-based tool for testing ZK-powered attribute verification using the `@burnt-labs/verification` SDK.
+The official developer utility for testing the **Burnt Verifier SDK** (`@burnt-labs/verification`).
 
 ![Production UI Preview](./assets/production_ui.png)
 
 ## Overview
 
-This application provides a user-friendly interface to test and verify ZK-proofs in the browser. It is fully integrated with Reclaim Protocol and pre-configured for rapid testing on the web.
+The Burnt Verifier SDK Tester provides a mission-control interface for developers to validate ZK-proofs and identity claims. It is designed to demonstrate the power of the Burnt Verifier abstraction layer, allowing for rapid testing of zero-knowledge attribute verification on the web.
 
 ## Key Features
 
-- **Configuration Dashboard**: Pre-populated with live production credentials for instant testing.
+- **Burnt Verifier Integration**: Native implementation of the `@burnt-labs/verification` core logic.
+- **Production-Ready Configuration**: Pre-populated with official Burnt identity credentials.
 - **Scannable QR Codes**: Optimized for mobile devices (300px, Medium ECC) while maintaining the full in-browser verification flow.
 - **Targeted Toggle Sections**: Large JSON claims (like `REQ_BODY_GRD`) are individually collapsible to keep the UI clean.
 - **Improved Overflow Handling**: Long claim values support wrapping and internal scrolling, preventing layout breakage.
