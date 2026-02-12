@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# Burnt Verifier SDK Tester
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A premium web-based tool for testing ZK-powered attribute verification using the `@burnt-labs/verification` SDK.
 
-Currently, two official plugins are available:
+![Production UI Preview](./assets/production_ui.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Overview
 
-## React Compiler
+This application provides a user-friendly interface to test and verify ZK-proofs in the browser. It is fully integrated with Reclaim Protocol and pre-configured for rapid testing on the web.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Key Features
 
-## Expanding the ESLint configuration
+- **Configuration Dashboard**: Pre-populated with live production credentials for instant testing.
+- **Scannable QR Codes**: Optimized for mobile devices (300px, Medium ECC) while maintaining the full in-browser verification flow.
+- **Targeted Toggle Sections**: Large JSON claims (like `REQ_BODY_GRD`) are individually collapsible to keep the UI clean.
+- **Improved Overflow Handling**: Long claim values support wrapping and internal scrolling, preventing layout breakage.
+- **Premium Dark UI**: Built with modern typography, smooth transitions, and a custom Burnt Blaze branding.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 1. Prerequisites
+Ensure you have Node.js installed.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. Installation
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 3. Run Development Server
+```bash
+npm run dev
 ```
+
+### 4. Build for Production
+```bash
+npm run build
+```
+
+---
+
+## Technical Details
+
+### Verification Flow
+
+Upon clicking **Initialize Session**, the app generates a QR code based on the Reclaim Portal template. 
+
+![Scannable QR](./assets/scannable_qr.png)
+
+The QR code is optimized for scannability with:
+- **Module Count**: Adjusted for clear camera focus.
+- **Quiet Zone**: Included margins for reliable edge detection.
+
+### SDK Integration
+
+The app demonstrates the full implementation of the `@burnt-labs/verification` SDK, including:
+- Session initialization with dynamic Provider IDs.
+- Asynchronous waiting for ZK-proof submission.
+- Automatic claim flattening and mapping.
+
+### Polyfills
+This project uses `vite-plugin-node-polyfills` to support cryptographic operations required by the underlying ZK protocols in the browser.
+
+---
+
+## Created for Burnt Labs
+![Burnt Blaze](./assets/favicon_preview.png)
