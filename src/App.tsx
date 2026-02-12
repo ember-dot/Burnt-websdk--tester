@@ -45,10 +45,15 @@ const ClaimRow = ({ label, value }: { label: string; value: any }) => {
   );
 };
 
+const PREDEFINED_PROVIDERS = [
+  { name: 'Gusto Log In', id: '3f94ab34-a3b9-440b-8642-9d027aaaa1eb' },
+];
+
 function App() {
   const [appId, setAppId] = useState('0x715DcADb8884D6D3E17898d81F82257c2733E46d');
   const [appSecret, setAppSecret] = useState('0x902a478cd3c1a27cc415d6910c8173e4ba670d3360a7a55dfa96dd4562059104');
-  const [providerId, setProviderId] = useState('');
+  const [providerId, setProviderId] = useState(PREDEFINED_PROVIDERS[0].id);
+  const [selectedProvider, setSelectedProvider] = useState(PREDEFINED_PROVIDERS[0].id);
   const [status, setStatus] = useState<'idle' | 'initializing' | 'waiting' | 'verified' | 'error'>('idle');
   const [verificationUrl, setVerificationUrl] = useState('');
   const [results, setResults] = useState<any>(null);
@@ -56,6 +61,13 @@ function App() {
 
   // Collapsible state for the Raw JSON block
   const [showRaw, setShowRaw] = useState(false);
+
+  const handleProviderSelect = (val: string) => {
+    setSelectedProvider(val);
+    if (val !== 'custom') {
+      setProviderId(val);
+    }
+  };
 
   const handleInitialize = async () => {
     try {
@@ -131,15 +143,32 @@ function App() {
           </div>
 
           <div className="form-group">
-            <label>Provider ID / Verification Type ID</label>
-            <input
-              type="text"
+            <label>Select Provider</label>
+            <select
               className="form-control"
-              placeholder="e.g. linkedin-profile"
-              value={providerId}
-              onChange={(e) => setProviderId(e.target.value)}
-            />
+              value={selectedProvider}
+              onChange={(e) => handleProviderSelect(e.target.value)}
+              style={{ appearance: 'none', backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', backgroundSize: '16px' }}
+            >
+              {PREDEFINED_PROVIDERS.map(p => (
+                <option key={p.id} value={p.id}>{p.name}</option>
+              ))}
+              <option value="custom">Custom Provider ID...</option>
+            </select>
           </div>
+
+          {selectedProvider === 'custom' && (
+            <div className="form-group pulse-in">
+              <label>Custom Provider ID</label>
+              <input
+                type="text"
+                className="form-control"
+                placeholder="e.g. linkedin-profile"
+                value={providerId}
+                onChange={(e) => setProviderId(e.target.value)}
+              />
+            </div>
+          )}
 
           {error && (
             <div style={{ color: 'var(--error)', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
