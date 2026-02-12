@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@burnt-labs/verification": "file:../burnt-labs-verification",
+    "@burnt-labs/verification": "github:ember-dot/BurntVerifier",
     "lucide-react": "^0.563.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.0",
